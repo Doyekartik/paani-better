@@ -1,0 +1,8 @@
+{
+  "name": "paani-hydration-pwa",
+  "version": "2.0.0",
+  "private": true,
+  "description": "Personal hydration journal PWA with Web Push support",
+  "engines": { "node": ">=18" },
+  "dependencies": { "web-push": "^3.6.7" }
+}

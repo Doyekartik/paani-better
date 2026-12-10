@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#eef6ff">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="Paani">
+  <meta name="description" content="A simple personal water drinking journal.">
+  <link rel="manifest" href="/manifest.webmanifest">
+  <link rel="apple-touch-icon" href="/icons/icon-192.png">
+  <link rel="icon" href="/icons/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <title>Paani — Daily hydration</title>
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true">≈</div>
+        <div><div class="brand-name">paani</div><div class="brand-sub">YOUR DAILY WATER JOURNAL</div></div>
+      </div>
+      <button class="icon-btn" id="settingsBtn" aria-label="Settings">⚙</button>
+    </header>
+
+    <section class="greeting">
+      <div class="eyebrow" id="todayLabel">TODAY</div>
+      <h1>Stay hydrated,<br><span>Kartik.</span></h1>
+      <p>A little water, a little consistency.</p>
+    </section>
+
+    <section class="progress-card">
+      <div class="progress-top">
+        <div><div class="muted-label">DRINKS LOGGED</div><div class="big-number"><span id="totalLitres">0.0</span><small> L</small></div></div>
+        <div class="target-pill"><span class="dot"></span><span id="targetText">3,000 ml goal</span></div>
+      </div>
+      <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      <div class="progress-bottom"><span id="progressCaption">0% of your daily drink goal</span><span id="remainingText">3,000 ml to go</span></div>
+      <div class="jug-wrap">
+        <div class="jug" aria-label="Daily hydration progress">
+          <div class="jug-water" id="jugWater"></div>
+          <div class="jug-shine"></div>
+          <div class="jug-mark mark1">¾</div><div class="jug-mark mark2">½</div><div class="jug-mark mark3">¼</div>
+          <div class="jug-cap"></div>
+        </div>
+        <div class="jug-copy"><strong id="jugCount">0</strong><span>full 2,200 ml jugs</span><small>plus any glasses you log</small></div>
+      </div>
+    </section>
+
+    <section class="quick-section">
+      <div class="section-heading"><div><div class="eyebrow">QUICK LOG</div><h2>What did you drink?</h2></div><span class="tiny-note">one tap</span></div>
+      <div class="quick-grid">
+        <button class="quick-card primary" id="jugBtn"><span class="quick-icon">＋</span><strong>Full jug</strong><small>2,200 ml</small></button>
+        <button class="quick-card" data-amount="300"><span class="quick-icon glass">◒</span><strong>Large glass</strong><small>300 ml</small></button>
+        <button class="quick-card" data-amount="200"><span class="quick-icon glass">◒</span><strong>Small glass</strong><small>200 ml</small></button>
+        <button class="quick-card" id="customBtn"><span class="quick-icon">＋</span><strong>Custom amount</strong><small>Type ml</small></button>
+      </div>
+    </section>
+
+    <section class="activity-card">
+      <div class="section-heading"><div><div class="eyebrow">TODAY'S ACTIVITY</div><h2>Your water log</h2></div><button class="text-btn" id="undoBtn" disabled>Undo last</button></div>
+      <div id="emptyState" class="empty-state"><div class="empty-icon">💧</div><strong>No water logged yet</strong><span>Your first glass is a good start.</span></div>
+      <div id="entries" class="entries"></div>
+    </section>
+
+    <section class="reminder-card">
+      <div class="reminder-symbol">◷</div>
+      <div class="reminder-copy"><strong>Gentle reminders</strong><span id="reminderStatus">Reminders are off</span></div>
+      <button class="switch" id="reminderToggle" role="switch" aria-checked="false" aria-label="Toggle reminders"><span></span></button>
+    </section>
+    <p class="footer-note">Your entries stay on this device. No account. No fuss.</p>
+  </main>
+
+  <nav class="bottom-nav"><button class="nav-item active"><span>⌂</span>Today</button><button class="nav-item" id="historyNav"><span>▤</span>History</button><button class="nav-item" id="settingsNav"><span>⚙</span>Settings</button></nav>
+
+  <dialog id="amountDialog" class="sheet">
+    <form method="dialog" id="amountForm">
+      <div class="sheet-handle"></div><div class="eyebrow">ADD WATER</div><h2>How much did you drink?</h2>
+      <label for="amountInput">Amount in millilitres</label>
+      <div class="amount-input-wrap"><input id="amountInput" type="number" min="1" max="10000" step="10" value="250" inputmode="numeric" required><span>ml</span></div>
+      <div class="preset-row"><button type="button" data-preset="150">150</button><button type="button" data-preset="250">250</button><button type="button" data-preset="500">500</button><button type="button" data-preset="750">750</button></div>
+      <div class="sheet-actions"><button type="button" class="secondary-btn" data-close="amountDialog">Cancel</button><button type="submit" class="action-btn">Add water</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="settingsDialog" class="sheet">
+    <form method="dialog" id="settingsForm">
+      <div class="sheet-handle"></div><div class="eyebrow">PERSONALISE</div><h2>Your settings</h2>
+      <label for="goalInput">Daily drink goal</label>
+      <div class="amount-input-wrap"><input id="goalInput" type="number" min="500" max="7000" step="100" value="3000"><span>ml</span></div>
+      <label for="intervalInput">Reminder interval</label>
+      <select id="intervalInput"><option value="45">Every 45 minutes</option><option value="60" selected>Every hour</option><option value="90">Every 90 minutes</option><option value="120">Every 2 hours</option></select>
+      <label for="startInput">Reminder window starts</label><input id="startInput" type="time" value="08:00">
+      <label for="endInput">Reminder window ends</label><input id="endInput" type="time" value="22:00">
+      <div class="settings-actions"><button type="button" class="secondary-btn" id="exportBtn">Export data</button><button type="button" class="secondary-btn" id="importBtn">Import data</button><input type="file" id="importFile" accept="application/json" hidden></div>
+      <p class="fine-print">A daily goal is a personal tracking target, not a medical prescription. You can change it any time.</p>
+      <div class="sheet-actions"><button type="button" class="secondary-btn" data-close="settingsDialog">Close</button><button type="submit" class="action-btn">Save settings</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="checkinDialog" class="sheet">
+    <form method="dialog" id="checkinForm">
+      <div class="sheet-handle"></div><div class="eyebrow">DAILY CHECK-IN</div><h2>How did yesterday go?</h2>
+      <p class="fine-print" id="checkinSummary">Here is what you logged yesterday.</p>
+      <label for="checkinInput">Any extra water you forgot to log? (optional)</label>
+      <div class="amount-input-wrap"><input id="checkinInput" type="number" min="0" max="10000" step="10" value="0" inputmode="numeric"><span>ml</span></div>
+      <div class="sheet-actions"><button type="button" class="secondary-btn" id="skipCheckin">No, that's all</button><button type="submit" class="action-btn">Save check-in</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="historyDialog" class="sheet">
+    <form method="dialog"><div class="sheet-handle"></div><div class="eyebrow">YOUR JOURNAL</div><h2>Recent days</h2><div id="historyList" class="history-list"></div><div class="sheet-actions"><button class="action-btn" type="submit">Done</button></div></form>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="/app.js" defer></script>
+</body>
+</html>
